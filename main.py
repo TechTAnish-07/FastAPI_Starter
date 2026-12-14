@@ -1,12 +1,14 @@
 from fastapi import FastAPI
+from enum import StrEnum
 app = FastAPI()
+class ModelName(StrEnum):
+    name = "Tanish"
+    rollnumber = "231161"
+
 
 @app.get("/")
 async def root():
     return {"msg" : "hello fast"}
-@app.get("/user/me")
-async def return_user():
-    return {"msg" : "my id"}
-@app.get("/user/{user_id}")
-async def return_user1(user_id :int):
-    return {"msg" : user_id}
+@app.get("/model/{model_name}")
+async def get_model(model_name: ModelName):
+    return {"model_name" : ModelName.rollnumber }
