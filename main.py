@@ -9,6 +9,6 @@ class ModelName(StrEnum):
 @app.get("/")
 async def root():
     return {"msg" : "hello fast"}
-@app.get("/model/{model_name}")
+@app.get("/model/{model_name}", response_model = ModelName)
 async def get_model(model_name: ModelName):
     return {"model_name" : ModelName.rollnumber }
